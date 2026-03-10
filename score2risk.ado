@@ -40,6 +40,7 @@ Apr 2022:	Added option nobinary to treat smoking and diabetes as continuous vari
 Apr 2022:	Added optional calculation of SCORE2-DM risk (work in progress)
 Apr 2022:	Added [if] option to be applied at the end of calculations
 Jan 2023:	Added Asia recalibration (work in progress)
+Feb 2026:	Added optional calculation of SCORE2-HF risk (work in progress)
 ------------------------------------------------------------------------------------------------------------*/
 
 capture program drop score2risk
@@ -47,8 +48,8 @@ program define score2risk, rclass
 	
 	version 13
 	syntax [if] [, CCODEs riskreg(numlist integer max=1 >=1 <=104) replace percent shortlab rounded(integer 0) ///
-	dppscale(real 0) noWEB WEBVERSion(integer 2) DETAILs RISKAGE SCORE2op SCORE2dm SCORE1 MULTDIAB(integer 1) ///
-	MULTEXTRA(passthru) FULLADJ(passthru) nobinary noEXTRA]
+	dppscale(real 0) noWEB WEBVERSion(integer 2) DETAILs RISKAGE SCORE2op SCORE2dm score2hf SCORE1 ///
+	MULTDIAB(integer 1) MULTEXTRA(passthru) FULLADJ(passthru) nobinary noEXTRA attimes(passthru) maxage(passthru)]
 	
 	marksample touse, novarlist
 	
@@ -291,8 +292,8 @@ program define score2risk, rclass
 		}
 	}
 	
-	* calculate SCORE2-OP, SCORE2-DM, or SCORE1 if requested
-	if !missing("`score2op'`score2dm'`score1'") {
+	* calculate SCORE2-OP, SCORE2-DM, SCORE2-HF or SCORE1 if requested
+	if !missing("`score2op'`score2dm'`score2hf'`score1'") {
 		qui ds _SCORE2_START - _SCORE2_END
 		local score2vars = "`r(varlist)'"
 		local exclvars = "_SCORE2_START score2 _SCORE2_END"
@@ -341,6 +342,19 @@ program define score2risk, rclass
 				rename (`score2dmvars') score2dm_=
 			}
 		}
+		if !missing("`score2hf'") {
+			qui score2hfrisk, `ccodes' riskreg(`riskreg') `replace' `percent' `shortlab' rounded(`rounded') ///
+			dppscale(`dppscale') `web' webversion(`webversion') `details' `riskage' `binary' `attimes' `maxage'
+			qui ds _SCORE2HF_START - _SCORE2HF_END
+			local score2hfvars = "`r(varlist)'"
+			local exclvars = "_SCORE2HF_START score2hf?? _SCORE2HF_END"
+			qui ds `exclvars'
+			local exclvars = r(varlist)
+			local score2hfvars: list score2hfvars - exclvars
+			if !missing("`score2hfvars'") {
+				rename (`score2hfvars') score2hf_=
+			}
+		}
 		if !missing("`score1'") {
 			qui score1risk, `ccodes' score1rreg(`riskreg') `replace' `percent' `shortlab' rounded(`rounded') ///
 			dppscale(`dppscale') `web' webversion(`webversion') `details' `riskage' multdiab(`multdiab')
@@ -387,6 +401,10 @@ program define score2risk, rclass
 		qui recode _SCORE2DM_START - _SCORE2DM_END (* = .) if !(`touse')
 		des _SCORE2DM_START - _SCORE2DM_END
 	}
+	if !missing("`score2hf'") {
+		qui recode _SCORE2HF_START - _SCORE2HF_END (* = .) if !(`touse')
+		des _SCORE2HF_START - _SCORE2HF_END
+	}
 	if !missing("`score1'") {
 		qui recode _SCORE1_START - _SCORE1_END (* = .) if !(`touse')
 		des _SCORE1_START - _SCORE1_END
@@ -396,6 +414,9 @@ program define score2risk, rclass
 	local calvars = cond(inlist(`webopt', 0, 1), "cal?_m?_risk score2", "score2")
 	if !missing("`score2op'`score2dm'") {
 		local calvars = cond(inlist(`webopt', 0, 1), "score2*_cal?_m?_risk score2 score2??", "score2 score2??")
+	}
+	if !missing("`score2hf'") {
+		local calvars = "`calvars' score2hf??"
 	}
 	if !missing("`score1'") {
 		local calvars = "`calvars' score1"

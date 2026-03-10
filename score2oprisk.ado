@@ -276,7 +276,7 @@ program define score2oprisk, rclass
 	qui recode _SCORE2OP_START - _SCORE2OP_END (* = .) if !(`touse')
 	des _SCORE2OP_START - _SCORE2OP_END
 	preserve
-	qui keep if !missing(score2)
+	qui keep if !missing(score2op)
 	local calvars = cond(inlist(`webopt', 0, 1), "cal?_m?_risk score2op", "score2op")
 	if !missing("`riskage'") {
 		local calvars = "`calvars' ages riskage?"

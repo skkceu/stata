@@ -11,7 +11,7 @@ help for {hi:score2risk}{center: S Kaptoge, L Pennells, S Hageman May 2021}
 [
 {cmd:, } {opt ccodes}
 {opt riskreg(numlist integer max=1 >=1 <=4)} {opt replace} {opt percent}
-{opt shortlab} {opt score2op} {opt score2dm}
+{opt shortlab} {opt score2op} {opt score2dm} {opt score2hf}
 ]
 
 
@@ -67,11 +67,21 @@ The relevant 3 letter country code identifier can be looked up using the option 
 
 {p 4 4}
 {opt score2dm} option to calculate SCORE2-Diabetes risk, a version further adapted for use in people with diabetes 
-(Eur Heart J 2023(April 04)Epub). {browse "https://pubmed.ncbi.nlm.nih.gov/TBC"}{break}
+(Eur Heart J 2023(44)2544-2556). {browse "https://pubmed.ncbi.nlm.nih.gov/37247330"}{break}
 The {opt score2dm} option requires the following additional variables to be present:{break}
 {it:agediab}{space 7} - Age at diabetes diagnosis (years){break}
 {it:hba1c_ifcc}{space 4} - HbA1c (mmol/mol){break}
 {it:lnegfr_ckdepi}{space 1} - Log eGFR CKD-EPI (ml/min/1.73m^2){break}
+
+{p 4 4}
+{opt score2hf} option to calculate SCORE2-Heart failure (HF) risk, using SCORE2-HF algorithim 
+(Eur Heart J 2026(March xx)Epub). {browse "https://pubmed.ncbi.nlm.nih.gov/TBC"}{break}
+The {opt score2hf} option requires the following additional variables to be present:{break}
+{it:agediab}{space 7} - Age at diabetes diagnosis (years){break}
+{it:hba1c_ifcc}{space 4} - HbA1c (mmol/mol){break}
+{it:lnegfr_ckdepi}{space 1} - Log eGFR CKD-EPI (ml/min/1.73m^2){break}
+{it:bmi}{space 11} - Body mass index (kg/m^2){break}
+{it:hypdbin}{space 7} - Antihypertensive treatment (0 = No, 1 = Yes){break}
 
 
 {title:options}
@@ -106,6 +116,10 @@ predictions (i.e. with SCORE2-OP risk predictions used for adults aged 70 years 
 {p 4 8}{opt score2dm} 
 option to calculate SCORE2-Diabetes risk as well (see above).
 
+{p 4 8}{opt score2hf} 
+option to calculate SCORE2-Heart failure risk as well (see above).
+
+
 
 {title:Examples}
 
@@ -123,11 +137,13 @@ generate agediab = rnormal(58, 12) if hxdiabbin == 1
 generate hba1c_ifcc = rnormal(58, 17) if hxdiabbin == 1
 generate egfr_ckdepi = rnormal(74, 20) if hxdiabbin == 1
 generate lnegfr_ckdepi = ln(egfr_ckdepi)
+generate hypdbin = rbinomial(1, 0.80)*highbp 
 score2risk
 score2risk, riskreg(1) replace
 score2risk, riskreg(2) replace
 score2risk, riskreg(2) replace score2op
 score2risk, riskreg(2) replace score2dm
+score2risk, riskreg(2) replace score2hf
 
 {title:Authors}
 
@@ -170,6 +186,9 @@ they may be not be well suited for comparison with historically collected data.
 SCORE2 working group and European Society of Cardiology's Cardiovascular Risk Collaboration* 
 SCORE2 risk prediction algorithms: new models to estimate 10-year risk of cardiovascular disease in Europe.
 Eur Heart J 2021(42)2439-2454.{break}
+
+{p 4 4}
+SCORE2 Eur Heart J 2021(42)2439-2454.{break}
 {browse "https://pubmed.ncbi.nlm.nih.gov/34120177"}{break}
 {browse "https://academic.oup.com/eurheartj/article/42/25/2439/6297709"}{break}
 
@@ -179,7 +198,12 @@ SCORE2-OP Eur Heart J 2021(42)2455-2467.{break}
 {browse "https://academic.oup.com/eurheartj/article/42/25/2455/6297711"}{break}
 
 {p 4 4}
-SCORE2-Diabetes Eur Heart J 2023(April 04)Epub.{break}
+SCORE2-Diabetes Eur Heart J 2023(44)2544-2556.{break}
+{browse "https://pubmed.ncbi.nlm.nih.gov/37247330"}{break}
+{browse "https://academic.oup.com/eurheartj/article/44/28/2544/7185610"}{break}
+
+{p 4 4}
+SCORE2-Heart failure Eur Heart J 2026(xx)xxxx-yyyy.{break}
 {browse "https://pubmed.ncbi.nlm.nih.gov/TBC"}{break}
 {browse "https://academic.oup.com/eurheartj/article/TBC"}{break}
 

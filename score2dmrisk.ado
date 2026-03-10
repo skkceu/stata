@@ -302,7 +302,7 @@ program define score2dmrisk, rclass
 	qui recode _SCORE2DM_START - _SCORE2DM_END (* = .) if !(`touse')
 	des _SCORE2DM_START - _SCORE2DM_END
 	preserve
-	qui keep if !missing(score2)
+	qui keep if !missing(score2dm)
 	local calvars = cond(inlist(`webopt', 0, 1), "cal?_m?_risk score2dm", "score2dm")
 	if !missing("`riskage'") {
 		local calvars = "`calvars' ages riskage?"
