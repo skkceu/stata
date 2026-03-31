@@ -75,7 +75,7 @@ The {opt score2dm} option requires the following additional variables to be pres
 
 {p 4 4}
 {opt score2hf} option to calculate SCORE2-Heart failure (HF) risk, using SCORE2-HF algorithim 
-(Eur Heart J 2026(March xx)Epub). {browse "https://pubmed.ncbi.nlm.nih.gov/TBC"}{break}
+(Eur Heart J 2026(March 11:ehag154)Epub). {browse "https://pubmed.ncbi.nlm.nih.gov/41810943"}{break}
 The {opt score2hf} option requires the following additional variables to be present:{break}
 {it:agediab}{space 7} - Age at diabetes diagnosis (years){break}
 {it:hba1c_ifcc}{space 4} - HbA1c (mmol/mol){break}
@@ -203,8 +203,8 @@ SCORE2-Diabetes Eur Heart J 2023(44)2544-2556.{break}
 {browse "https://academic.oup.com/eurheartj/article/44/28/2544/7185610"}{break}
 
 {p 4 4}
-SCORE2-Heart failure Eur Heart J 2026(xx)xxxx-yyyy.{break}
-{browse "https://pubmed.ncbi.nlm.nih.gov/TBC"}{break}
+SCORE2-Heart failure Eur Heart J 2026(March 11:ehag154)xxxx-yyyy.{break}
+{browse "https://pubmed.ncbi.nlm.nih.gov/41810943"}{break}
 {browse "https://academic.oup.com/eurheartj/article/TBC"}{break}
 
 {title:Also see}
